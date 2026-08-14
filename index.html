@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoftFlow ToDo Application</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <main class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">Taskify✅</h1>
+        <p class="app-subtitle">Elevate your daily routine🚀</p>
+      </div>
+      <button id="themeToggleBtn" class="soft-btn theme-toggle">
+        <span id="themeIcon">🌙</span>
+        <span id="themeText">Dark</span>
+      </button>
+    </header>
+
+    <!-- Task Creation Form -->
+    <section class="card input-card">
+      <form id="todoForm" class="todo-form">
+        <div class="form-group">
+          <input type="text" id="taskInput" placeholder="What is your next focus?" required />
+        </div>
+        
+        <div class="form-row">
+          <select id="categorySelect">
+            <option value="Work">💼 Work</option>
+            <option value="Personal">🌿 Personal</option>
+            <option value="Shopping">🛍️ Shopping</option>
+          </select>
+
+          <select id="prioritySelect">
+            <option value="Low">🟢 Low Priority</option>
+            <option value="Medium" selected>🟡 Medium Priority</option>
+            <option value="High">🔴 High Priority</option>
+          </select>
+
+          <input type="date" id="dueDateInput" />
+        </div>
+
+        <button type="submit" class="submit-btn">+ Add Task</button>
+      </form>
+    </section>
+
+    <!-- Filter & Search Controls -->
+    <section class="controls-bar">
+      <input type="text" id="searchInput" placeholder="🔍 Search tasks..." class="search-input" />
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="completed">Done</button>
+      </div>
+    </section>
+
+    <!-- Counters Summary -->
+    <section class="summary-card">
+      <div class="summary-item">
+        <span class="summary-label">Pending Tasks</span>
+        <span class="summary-count pending-count" id="pendingCount">0</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-item">
+        <span class="summary-label">Completed</span>
+        <span class="summary-count completed-count" id="completedCount">0</span>
+      </div>
+    </section>
+
+    <!-- Task List Container -->
+    <ul id="taskList" class="task-list"></ul>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      Made with ❤️ by Arohi Chitransh
+    </footer>
+  </main>
+
+  <!-- Edit Task Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <h3>Edit Task</h3>
+      <input type="text" id="editTaskInput" placeholder="Update task..." />
+      <div class="modal-actions">
+        <button id="cancelEditBtn" class="modal-btn cancel-btn">Cancel</button>
+        <button id="saveEditBtn" class="modal-btn save-btn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
